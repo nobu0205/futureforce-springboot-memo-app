@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>signup</title>
+</head>
+
+<body>
+
+    <form th:action="@{/admin/signup}" th:object="${admin}" method="post">
+		
+		<label>姓</label><br>
+		<input type="text" th:field="*{lastName}">
+		<div th:if="${#fields.hasErrors('lastName')}"
+		     th:errors="*{lastName}"></div><br><br>
+		
+		<label>名</label><br>
+		<input type="text" th:field="*{firstName}">
+		<div th:if="${#fields.hasErrors('firstName')}"
+		     th:errors="*{firstName}"></div><br><br>
+		
+		<label>メールアドレス</label><br>
+		<input type="email" th:field="*{email}">
+		<div th:if="${#fields.hasErrors('email')}"
+		     th:errors="*{email}"></div><br><br>
+		
+		<label>パスワード</label><br>
+		<input type="password" th:field="*{password}">
+		<div th:if="${#fields.hasErrors('password')}"
+		     th:errors="*{password}"></div><br><br>
+		
+		<button type="submit">登録</button>
+
+    </form>
+
+    <a th:href="@{/admin/signin}">ログインはこちら</a>
+
+</body>
+</html>

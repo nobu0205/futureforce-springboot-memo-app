@@ -48,10 +48,12 @@ public class MemoController {
     public String search(@RequestParam(required = false) String keyword, Model model) {
     	List<Memo> memos;
     	
-    	if (keyword == null || keyword.isEmpty()) {
+    	keyword = keyword == null ? "" : keyword.trim();
+    	
+    	if (keyword.isEmpty()) {
     		memos = memoRepository.findAll();
     	} else {
-    		memos = memoRepository.findByTitleContaining(keyword);
+    		memos = memoRepository.findByTitleContainingOrContentContaining(keyword,keyword);
     	}
     	
     	memos.sort((memo1, memo2) ->
