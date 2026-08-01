@@ -1,5 +1,7 @@
 package com.lesson.memo.controller;
 
+import java.time.LocalDateTime;
+
 import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,6 +50,9 @@ public class AdminController {
 		String encodedPassword = passwordEncoder.encode(admin.getPassword());
 		
 		admin.setPassword(encodedPassword);
+		admin.setCreatedAt(LocalDateTime.now());
+		admin.setUpdatedAt(LocalDateTime.now());
+		
 		adminRepository.save(admin);
 		
 		return "redirect:/admin/signin";

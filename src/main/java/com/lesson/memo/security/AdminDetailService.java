@@ -21,11 +21,7 @@ public class AdminDetailService implements UserDetailsService{
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		
-		Admin admin = adminRepository.findByEmail(username);
-		
-		if (admin == null) {
-			throw new UsernameNotFoundException("管理者が見つかりません");
-		}
+		Admin admin = adminRepository.findByEmail(username).orElseThrow(() -> new UsernameNotFoundException("管理者が見つかりません"));
 		
 		return new User(admin.getEmail(),
 				admin.getPassword(),

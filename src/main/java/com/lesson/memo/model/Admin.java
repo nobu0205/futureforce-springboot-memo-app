@@ -20,19 +20,19 @@ public class Admin {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
-	@NotBlank
+	@NotBlank(message = "姓を入力してください")
 	@Column(nullable = false)
 	private String lastName;
 	
-	@NotBlank
+	@NotBlank(message = "名を入力してください")
 	@Column(nullable = false)
 	private String firstName;
 	
-	@NotBlank
+	@NotBlank(message = "メールアドレスを入力してください")
 	@Column(nullable = false, unique = true)
 	private String email;
 	
-	@NotBlank
+	@NotBlank(message = "パスワードを入力してください")
 	@Column(nullable = false)
 	private String password;
 	

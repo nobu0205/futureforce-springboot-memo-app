@@ -33,7 +33,7 @@ public class SecurityConfig {
 		    		.loginPage("/admin/signin")
 		    		.loginProcessingUrl("/admin/signin")
 		    		.usernameParameter("email")
-		    		.defaultSuccessUrl("/", true)
+		    		.defaultSuccessUrl("/memo", true)
 		    		.permitAll())
 		
 		.logout(logout -> logout
